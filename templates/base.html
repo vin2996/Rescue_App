@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>RescueNow</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background-image: url('/static/images/background.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+
+        .navbar {
+            background-color: rgba(29, 53, 87, 0.85);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 15px;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            flex-wrap: wrap;
+            height: auto;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 6px 10px;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+            background-color: transparent;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            background-color: #457b9d;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: red;
+            color: white;
+            font-size: 12px;
+            padding: 2px 6px;
+            border-radius: 50%;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            color: #1d3557;
+            font-size: 20px;
+            line-height: 1.8;
+            text-align: center;
+            animation: fadeIn 0.2s ease-in-out;
+        }
+
+        h1, h2, h3 {
+            margin-bottom: 20px;
+        }
+
+        h1#welcome {
+            font-size: 20em;
+            font-weight: bold;
+        }
+
+        h2#subtitle {
+            font-size: 10em;
+            font-weight: 500;
+        }
+
+        ul, ol {
+            padding-left: 0;
+            list-style-position: inside;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .alert-banner {
+            background-color: rgba(230, 57, 70, 0.9);
+            color: burlywood;
+            padding: 15px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .flashes {
+            list-style: none;
+            padding: 10px;
+            background-color: #ffe066;
+            border-radius: 20px;
+            margin-bottom: 15px;
+        }
+
+        .flashes li {
+            color: #333;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media screen and (max-width: 768px) {
+            .container {
+                margin: 15px;
+                padding: 20px;
+            }
+
+            .nav-links {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">RescueNow</div>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">Home</a>
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('my_reports') }}">My Reports</a>
+                <a href="{{ url_for('report') }}">Report</a>
+                <a href="{{ url_for('notifications') }}">
+                    Notifications
+                    {% if unread_count and unread_count > 0 %}
+                        <span class="notification-badge">{{ unread_count }}</span>
+                    {% endif %}
+                </a>
+                <a href="{{ url_for('volunteer') }}">Volunteer</a>
+                <a href="{{ url_for('alerts') }}">Alerts</a>
+                <a href="{{ url_for('contact') }}">Contact</a>
+                <a href="{{ url_for('request_rescue') }}">Rescue Request</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}">Register</a>
+                <a href="{{ url_for('contact') }}">Contact</a>
+                <a href="{{ url_for('request_rescue') }}">Rescue Request</a>
+                <a href="{{ url_for('disaster_map') }}">Map</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <ul class="flashes">
+                    {% for message in messages %}
+                        <li>{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

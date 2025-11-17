@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>🚨 Urgent Alerts</h2>
+
+{% if alerts %}
+    <ul style="list-style: none; padding: 0;">
+        {% for alert in alerts %}
+        <li style="margin-bottom: 20px; padding: 15px; border-left: 5px solid #e63946; background: #ffeaea; border-radius: 6px;">
+            <strong>{{ alert.disaster_type }}</strong> – <em>{{ alert.location }}</em><br>
+            <small>{{ alert.description }}</small><br>
+            <small><strong>Date:</strong> {{ alert.date_reported.strftime('%b %d, %Y %I:%M %p') }}</small><br>
+
+            {% if alert.image_filename %}
+                <img src="{{ url_for('static', filename='uploads/' ~ alert.image_filename) }}"
+                     alt="Disaster Image"
+                     class="alert-image"
+                     style="margin-top: 10px; max-width: 100%; height: auto; border-radius: 6px;">
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No alerts found.</p>
+{% endif %}
+
+{% endblock %}

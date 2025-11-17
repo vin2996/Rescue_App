@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>My Submitted Reports</h2>
+
+{% if reports %}
+    <ul>
+        {% for report in reports %}
+        <li style="margin-bottom: 20px;">
+            <strong>{{ report.disaster_type }}</strong> – {{ report.location }}<br>
+            <small>{{ report.description }}</small><br>
+            <small><em>{{ report.date_reported.strftime('%b %d, %Y %I:%M %p') }}</em></small>
+        </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>You haven't submitted any reports yet.</p>
+{% endif %}
+
+{% endblock %}

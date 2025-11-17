@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="home hero-section">
+    <h1>Welcome to <span class="highlight">RescueNow</span></h1>
+    <p>Your quick-response disaster reporting and volunteer system.</p>
+    <a href="{{ url_for('register') }}" class="btn">Join as a Volunteer</a>
+</div>
+
+<div class="disaster-banner">
+    <h2>🚨 Ongoing Disaster Alert</h2>
+    <p><strong>Typhoon Falcon</strong> affecting Northern Luzon – heavy rainfall, landslides, and power outages reported.</p>
+</div>
+
+<div class="info-section">
+    <h2>Why RescueNow?</h2>
+    <ul>
+        <li>📝 Report disasters with geolocation and image proof</li>
+        <li>📍 View real-time interactive maps of disaster locations</li>
+        <li>📊 Track response trends on your dashboard</li>
+        <li>🤝 Connect and volunteer for emergency support</li>
+    </ul>
+</div>
+
+<div class="news-section">
+    <h2>🌍 Recent Disaster Reports</h2>
+    <ul class="news-list">
+        <li>Flooding in Cebu City - July 15, 2025</li>
+        <li>Fire in Quezon City residential area - July 14, 2025</li>
+        <li>Landslide in Benguet - July 13, 2025</li>
+    </ul>
+</div>
+
+<div class="tips-section">
+    <h2>🧠 Emergency Tips</h2>
+    <ul>
+        <li>📱 Keep your mobile phone charged and with you at all times</li>
+        <li>📦 Prepare a go-bag with food, water, flashlight, and first aid kit</li>
+        <li>🚪 Know your nearest exit routes and evacuation centers</li>
+    </ul>
+</div>
+
+<div class="cta-box">
+    <h2>Need Immediate Help?</h2>
+    <p>If you or someone near you needs urgent rescue, please click below:</p>
+    <a href="{{ url_for('request_rescue') }}" class="btn btn-alert">Request Rescue</a>
+</div>
+{% endblock %}

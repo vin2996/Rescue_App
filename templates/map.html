@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>📍 Disaster Map</h2>
+
+<div id="map" style="height: 500px; width: 100%; border-radius: 10px; margin-bottom: 20px;"></div>
+
+
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+<script
+  src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+></script>
+
+<script>
+  var map = L.map('map').setView([13.41, 122.56], 6);  
+
+  
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap'
+  }).addTo(map);
+
+ 
+  {% for r in reports %}
+      L.marker([{{ r.latitude }}, {{ r.longitude }}])
+        .addTo(map)
+        .bindPopup("<strong>{{ r.disaster_type }}</strong><br>{{ r.location }}<br>{{ r.description }}");
+  {% endfor %}
+</script>
+{% endblock %}

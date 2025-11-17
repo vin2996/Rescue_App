@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Volunteers</h2>
+{% if not current_user.is_volunteer %}
+<p>You are now registered as a volunteer. Thank you for helping!</p>
+{% endif %}
+
+<div class="volunteer-list">
+    {% for volunteer in volunteers %}
+    <div class="volunteer-card">
+        <strong>{{ volunteer.fullname }}</strong><br>
+        <small>{{ volunteer.email }}</small>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

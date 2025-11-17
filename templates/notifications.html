@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>All Disaster Reports</h2>
+<ul class="alert-list">
+    {% for report in reports %}
+        <li class="alert-item">
+            <strong>{{ report.disaster_type }}</strong> – {{ report.location }}<br>
+            <small>{{ report.description }}</small><br>
+            <small><em>Reported by: {{ report.user.fullname }}</em></small><br>
+
+            {% if report.image %}
+                <img src="{{ url_for('static', filename='uploads/' ~ report.image) }}" alt="Disaster Image" class="alert-image">
+            {% endif %}
+        </li>
+    {% else %}
+        <li>No reports yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

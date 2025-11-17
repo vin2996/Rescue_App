@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="display: flex; justify-content: center; align-items: center; padding: 30px;">
+  <div style="background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); padding: 30px; border-radius: 15px; max-width: 600px; width: 100%;">
+    <h2 style="text-align: center; color: white; font-size: 28px; margin-bottom: 20px;">
+      📢 Report a Disaster
+    </h2>
+
+    <form method="POST" enctype="multipart/form-data">
+      <div style="margin-bottom: 15px;">
+        <label style="color: white;">Disaster Type</label>
+        <input type="text" name="disaster_type" placeholder="e.g. Flood, Fire, Earthquake" class="form-control" required>
+      </div>
+
+      <div style="margin-bottom: 15px;">
+        <label style="color: white;">Location</label>
+        <input type="text" name="location" placeholder="Complete address or area name" class="form-control" required>
+      </div>
+
+      <div style="margin-bottom: 15px;">
+        <label style="color: white;">Description</label>
+        <textarea name="description" placeholder="Details about the disaster..." rows="4" class="form-control" required></textarea>
+      </div>
+
+      <div style="margin-bottom: 15px;">
+        <label style="color: white;">📍 Auto-Geolocation</label><br>
+        <input type="text" name="latitude" id="latitude" placeholder="Latitude" readonly class="form-control" style="margin-bottom: 8px;">
+        <input type="text" name="longitude" id="longitude" placeholder="Longitude" readonly class="form-control">
+        <button type="button" onclick="getLocation()" class="btn btn-primary mt-2" style="margin-top: 10px;">Get My Location</button>
+      </div>
+
+      <div style="margin-bottom: 15px;">
+        <label style="color: white;">🖼️ Upload Image (optional)</label>
+        <input type="file" name="image" accept="image/*" class="form-control">
+      </div>
+
+      <div style="text-align: center;">
+        <button type="submit" class="btn btn-danger">Submit Report</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+function getLocation() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(setCoords, showError);
+    } else {
+        alert("Geolocation is not supported by your browser.");
+    }
+}
+
+function setCoords(position) {
+    document.getElementById("latitude").value = position.coords.latitude.toFixed(6);
+    document.getElementById("longitude").value = position.coords.longitude.toFixed(6);
+}
+
+function showError(error) {
+    switch(error.code) {
+        case error.PERMISSION_DENIED:
+            alert("User denied location access.");
+            break;
+        case error.POSITION_UNAVAILABLE:
+            alert("Location info unavailable.");
+            break;
+        case error.TIMEOUT:
+            alert("Location request timed out.");
+            break;
+        default:
+            alert("Unknown error occurred.");
+    }
+}
+</script>
+{% endblock %}

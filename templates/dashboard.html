@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Welcome, {{ user.fullname }}</h2>
+
+
+<div style="margin-bottom: 40px;">
+    <canvas id="disasterChart" width="400" height="200"></canvas>
+</div>
+<div>
+    <canvas id="dateChart" width="400" height="200"></canvas>
+</div>
+
+
+<h3>Your Reports</h3>
+<ul>
+    {% for report in reports %}
+        <li style="margin-bottom: 15px;">
+            <strong>{{ report.disaster_type }}</strong> - {{ report.location }} ({{ report.date_reported.strftime('%Y-%m-%d') }})
+            {% if report.image %}
+                <div style="margin-top: 8px;">
+                    <img src="{{ url_for('static', filename='uploads/' + report.image) }}" alt="report image" width="250" style="border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+                </div>
+            {% endif %}
+        </li>
+    {% else %}
+        <li>No reports yet.</li>
+    {% endfor %}
+</ul>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+  
+  const reportTypes = {{ report_types|tojson }};
+  const reportCounts = {{ report_counts|tojson }};
+  const reportDates = {{ report_dates|tojson }};
+  const reportDateCounts = {{ report_date_counts|tojson }};
+
+  
+  const ctx1 = document.getElementById('disasterChart').getContext('2d');
+  new Chart(ctx1, {
+      type: 'bar',
+      data: {
+          labels: reportTypes,
+          datasets: [{
+              label: 'Number of Disasters',
+              data: reportCounts,
+              backgroundColor: '#e63946'
+          }]
+      },
+      options: {
+          responsive: true,
+          plugins: { legend: { display: false } }
+      }
+  });
+
+
+  const ctx2 = document.getElementById('dateChart').getContext('2d');
+  new Chart(ctx2, {
+      type: 'line',
+      data: {
+          labels: reportDates,
+          datasets: [{
+              label: 'Reports Over Time',
+              data: reportDateCounts,
+              borderColor: '#1d3557',
+              tension: 0.3
+          }]
+      },
+      options: {
+          responsive: true
+      }
+  });
+</script>
+{% endblock %}
