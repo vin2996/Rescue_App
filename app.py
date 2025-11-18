@@ -268,16 +268,11 @@ def disaster_map():
     reports = DisasterReport.query.all()
     return render_template('map.html', reports=reports)
 
-@app.context_processor
-def inject_unread_count():
-    if current_user.is_authenticated:
-        unread_count = DisasterReport.query.filter_by(is_read=False).count()
-        return dict(unread_count=unread_count)
-    return dict(unread_count=0)
 
 
 
 if __name__ == '__main__':
     with app.app_context():
         db.create_all()
-    app.run(debug=True)
+    app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 10000)), debug=True)
+
